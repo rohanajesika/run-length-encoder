@@ -1,0 +1,18 @@
+Build-session checks (2026-12-21, local Python 3.12; grader runs 3.13):
+- Correct vs a groupby brute force on 308 cases: public examples,
+  single letter, 900,000-letter single run, alternating and alphabet
+  cycles, and 300 random lines (1..100,000 letters; alphabets of 2, 3
+  and 26; run lengths hitting 1,2,3,9,10,99,100,1000,5000).
+- Subprocess runs (python3 -P -s main.py, MAKEFUN_INPUT_DIR/OUTPUT_DIR)
+  on synthetic hidden-like cases f01-f10 shapes: all outputs correct;
+  wall time including interpreter start ~28-58 ms per case locally
+  (null entry ~25 ms on this throttled VM; grading subtracts it).
+- In-process encode benchmarks (best of 5-7): alternating 205k
+  ~0.9 ms, alphabet 200k ~0.9 ms, single run 900k ~0.6 ms, random
+  a/b 378k ~20 ms, random a-z 212k ~12 ms, long-run mix 900k ~26 ms,
+  runs of 1-10 over a/b/c ~1M letters ~36 ms. A plain table loop
+  alone took ~11-37 ms on the same cases; itertools.groupby with a
+  count table ~55 ms and re.finditer ~119 ms on the 205k case.
+- Revision after first write: letter+count table shrunk from counts
+  0..32 to 0..18 (longer runs use the str(count) fallback), then the
+  full correctness + subprocess suite re-run, still passing.
